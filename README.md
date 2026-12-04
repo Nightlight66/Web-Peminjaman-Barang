@@ -1,66 +1,245 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Web Peminjaman Barang
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web untuk mengelola inventaris dan transaksi peminjaman barang. Dibangun dengan Laravel 10 dan Bootstrap 5, aplikasi ini membedakan hak akses antara **superadmin** dan **pegawai**.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Superadmin
+- Melihat dashboard inventaris.
+- Menambah, mengubah, dan menghapus data barang.
+- Melihat dan mengubah data peminjaman.
+- Menghapus riwayat peminjaman.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Pegawai
+- Melihat daftar barang yang tersedia.
+- Membuat pengajuan peminjaman.
+- Mengisi nama peminjam serta tanggal pinjam dan tanggal kembali.
+- Melihat halaman peminjaman miliknya.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Autentikasi
+- Registrasi akun pegawai.
+- Login dan logout.
+- Pengarahan halaman berdasarkan peran pengguna.
+- Validasi input dan proteksi route menggunakan middleware.
 
-## Learning Laravel
+## Teknologi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- PHP 8.1+
+- Laravel 10
+- MySQL / MariaDB
+- Blade Template
+- Bootstrap 5
+- Vite 5
+- Composer
+- npm
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## Struktur Database
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Tabel | Deskripsi |
+|---|---|
+| `users` | Akun pengguna beserta role |
+| `roles` | Peran `superadmin` dan `pegawai` |
+| `kategoris` | Kategori barang |
+| `data_barangs` | Data barang, stok, kategori, dan gambar |
+| `pinjams` | Transaksi peminjaman barang |
 
-## Laravel Sponsors
+## Struktur Direktori
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```text
+app/
+  Http/Controllers/    Controller autentikasi, barang, dan peminjaman
+  Http/Middleware/     Middleware autentikasi dan pemeriksaan role
+  Models/              Model pengguna, role, barang, kategori, dan peminjaman
+database/
+  migrations/          Struktur tabel database
+  seeders/             Data awal kategori dan pengguna contoh
+resources/views/       Tampilan Blade aplikasi
+routes/web.php         Route web utama
+public/                Aset publik
+storage/app/public/    Penyimpanan gambar barang
+```
 
-### Premium Partners
+## Persyaratan
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+Pastikan perangkat telah memiliki:
 
-## Contributing
+- PHP 8.1 atau lebih baru
+- Composer
+- Node.js 18 atau lebih baru
+- npm
+- MySQL atau MariaDB
+- Ekstensi PHP yang dibutuhkan Laravel
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Instalasi dan Konfigurasi
 
-## Code of Conduct
+### 1. Masuk ke direktori proyek
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+cd "Web-Peminjaman-Barang"
+```
 
-## Security Vulnerabilities
+### 2. Instal dependency
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+composer install
+npm install
+```
 
-## License
+### 3. Buat file environment
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+**Windows (Command Prompt):**
+
+```cmd
+copy .env.example .env
+```
+
+**Linux / macOS:**
+
+```bash
+cp .env.example .env
+```
+
+### 4. Generate application key
+
+```bash
+php artisan key:generate
+```
+
+### 5. Konfigurasi database
+
+Buat database baru di MySQL atau MariaDB, lalu sesuaikan `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=nama_database
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 6. Jalankan migrasi
+
+```bash
+php artisan migrate
+```
+
+### 7. Buat role pengguna
+
+Role harus tersedia sebelum akun atau seeder pengguna dibuat.
+
+```bash
+php artisan tinker
+```
+
+Kemudian jalankan:
+
+```php
+App\Models\Role::create(['role_name' => 'superadmin']);
+App\Models\Role::create(['role_name' => 'pegawai']);
+exit
+```
+
+`role_id = 1` digunakan untuk superadmin dan `role_id = 2` digunakan untuk pegawai.
+
+### 8. Isi kategori awal
+
+```bash
+php artisan db:seed
+```
+
+Seeder akan menambahkan kategori Hardware, Wireless, Jaringan, dan Kabel.
+
+### 9. Buat storage link
+
+```bash
+php artisan storage:link
+```
+
+## Menjalankan Aplikasi
+
+Buka dua terminal pada direktori proyek.
+
+Terminal 1:
+
+```bash
+php artisan serve
+```
+
+Terminal 2:
+
+```bash
+npm run dev
+```
+
+Akses aplikasi melalui:
+
+- Laravel: `http://127.0.0.1:8000`
+- Vite: `http://localhost:5173`
+
+Untuk menghasilkan aset production:
+
+```bash
+npm run build
+```
+
+## Membuat Akun
+
+Halaman `/register` dapat digunakan untuk membuat akun pegawai. Form registrasi saat ini mengirimkan `role_id = 2` secara tetap.
+
+Untuk membuat akun superadmin, gunakan Artisan Tinker setelah role tersedia:
+
+```bash
+php artisan tinker
+```
+
+```php
+App\Models\User::create([
+    'name' => 'Administrator',
+    'email' => 'admin@example.com',
+    'password' => Illuminate\Support\Facades\Hash::make('password'),
+    'role_id' => 1
+]);
+exit
+```
+
+## Route Utama
+
+| Route | Akses | Fungsi |
+|---|---|---|
+| `/login` | Publik | Login pengguna |
+| `/register` | Publik | Registrasi pegawai |
+| `/dashboard` | Superadmin | Dashboard inventaris |
+| `/tambah` | Superadmin | Form tambah barang |
+| `/post` | Superadmin | Daftar dan pengelolaan barang |
+| `/datapinjam` | Terautentikasi | Daftar dan pengelolaan peminjaman |
+| `/user` atau `/userdash` | Pegawai | Katalog dan peminjaman barang |
+
+## Pengujian
+
+```bash
+php artisan test
+```
+
+Untuk format dan pemeriksaan kode menggunakan Laravel Pint:
+
+```bash
+./vendor/bin/pint
+```
+
+Pada Windows, Laravel Pint juga dapat dijalankan dengan:
+
+```cmd
+vendor\bin\pint
+```
+
+## Catatan Pengembangan
+
+- Gambar barang disimpan melalui Laravel storage. Jalankan `php artisan storage:link` agar dapat diakses publik.
+- Tidak ada file `.env` bawaan yang disertakan; gunakan `.env.example`.
+- Pastikan role dengan ID 1 dan 2 tersedia sebelum membuat akun pengguna.
+- Hapus atau ganti kredensial contoh sebelum menerapkan aplikasi ke lingkungan produksi.
+
+## Lisensi
+
+Framework Laravel menggunakan lisensi MIT. Lisensi khusus untuk aplikasi ini dapat ditambahkan oleh pemilik proyek.
